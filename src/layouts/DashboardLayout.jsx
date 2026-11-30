@@ -1,0 +1,118 @@
+
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import {
+  FaTachometerAlt,
+  FaClipboardList,
+  FaTools,
+  FaBell,
+  FaBoxes,
+  FaChartBar,
+  FaUsers,
+  FaSignOutAlt,
+} from 'react-icons/fa'
+
+const navigation = {
+  REPORTER: [
+    { label: 'Dashboard', path: '/dashboard', icon: FaTachometerAlt },
+    { label: 'My Reports', path: '/reports', icon: FaClipboardList },
+    { label: 'Notifications', path: '/notifications', icon: FaBell },
+  ],
+  SUPERVISOR: [
+    { label: 'Dashboard', path: '/dashboard', icon: FaTachometerAlt },
+    { label: 'Reports', path: '/reports', icon: FaClipboardList },
+    { label: 'Assignments', path: '/assignments', icon: FaUsers },
+    { label: 'Assets', path: '/assets', icon: FaBoxes },
+    { label: 'Notifications', path: '/notifications', icon: FaBell },
+    { label: 'Analytics', path: '/analytics', icon: FaChartBar },
+    { label: 'Maintenance', path: '/maintenance', icon: FaTools },
+  
+  ],
+  TECHNICIAN: [
+    { label: 'Dashboard', path: '/dashboard', icon: FaTachometerAlt },
+    { label: 'My Assignments', path: '/assignments', icon: FaClipboardList },
+    { label: 'Maintenance', path: '/maintenance', icon: FaTools },
+    { label: 'Notifications', path: '/notifications', icon: FaBell },
+  ],
+  ADMINISTRATOR: [
+    { label: 'Dashboard', path: '/dashboard', icon: FaTachometerAlt },
+    { label: 'Reports', path: '/reports', icon: FaClipboardList },
+    { label: 'Assignments', path: '/assignments', icon: FaUsers },
+    { label: 'Assets', path: '/assets', icon: FaBoxes },
+    { label: 'Maintenance', path: '/maintenance', icon: FaTools },
+    { label: 'Notifications', path: '/notifications', icon: FaBell },
+    { label: 'Analytics', path: '/analytics', icon: FaChartBar },
+  ],
+}
+
+function DashboardLayout() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const menu = navigation[user?.role] || []
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
+
+  return (
+    <div className="app-layout">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <h2>FIXTRACK</h2>
+          <span>Management System</span>
+        </div>
+
+        <nav className="sidebar-nav">
+          {menu.map((item) => {
+            const Icon = item.icon
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/dashboard'}
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active' : 'nav-link'
+                }
+              >
+                <Icon />
+                <span>{item.label}</span>
+              </NavLink>
+            )
+          })}
+        </nav>
+
+        <button className="sidebar-logout" onClick={handleLogout}>
+          <FaSignOutAlt />
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <div className="main-area">
+        <header className="topbar">
+          <div>
+            <h3>FIXTRACK Dashboard</h3>
+          </div>
+
+          <div className="user-info">
+            <div className="user-avatar">
+              {(user?.first_name || user?.username || 'U')[0].toUpperCase()}
+            </div>
+            <div>
+              <strong>{user?.first_name || user?.username}</strong>
+              <span>{user?.role}</span>
+            </div>
+          </div>
+        </header>
+
+        <main className="page-content">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  )
+}
+
+export default DashboardLayout
