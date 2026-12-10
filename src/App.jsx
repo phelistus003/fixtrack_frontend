@@ -15,6 +15,8 @@ import AnalyticsPage from './pages/AnalyticsPage'
 import AssetsPage from './pages/AssetsPage'
 import RegisterPage from './pages/RegisterPage'
 import ProfilePage from './pages/ProfilePage'
+//import UserManagementPage from './pages/UserManagementPage'
+//import AdminRoute from './components/AdminRoute'
 
 function App() {
   return (
@@ -38,6 +40,8 @@ function App() {
         <Route path="/maintenance" element={<MaintenancePage/>}/>
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
+        
+              
        
         
         </Route>

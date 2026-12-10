@@ -11,6 +11,7 @@ import {
   FaChartBar,
   FaUsers,
   FaSignOutAlt,
+  //FaUserCog,
 } from 'react-icons/fa'
 
 const navigation = {
@@ -37,12 +38,14 @@ const navigation = {
   ],
   ADMINISTRATOR: [
     { label: 'Dashboard', path: '/dashboard', icon: FaTachometerAlt },
+    //{ label: 'User Management', path: '/users', icon: FaUserCog },
     { label: 'Reports', path: '/reports', icon: FaClipboardList },
     { label: 'Assignments', path: '/assignments', icon: FaUsers },
     { label: 'Assets', path: '/assets', icon: FaBoxes },
     { label: 'Maintenance', path: '/maintenance', icon: FaTools },
     { label: 'Notifications', path: '/notifications', icon: FaBell },
     { label: 'Analytics', path: '/analytics', icon: FaChartBar },
+    
   ],
 }
 
