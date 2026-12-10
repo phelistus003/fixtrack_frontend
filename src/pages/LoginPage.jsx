@@ -1,7 +1,8 @@
 
 import { useState } from 'react'
-import { useNavigate, Navigate } from 'react-router-dom'
+import { useNavigate, Navigate,Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+
 
 function LoginPage() {
   const { login, user, loading } = useAuth()
@@ -31,9 +32,13 @@ function LoginPage() {
     <main className="login-page">
       <section className="login-card">
         <div className="login-brand">
-          <h1>FIXTRACK</h1>
-          <p>Asset Maintenance Management System</p>
-        </div>
+  <img
+    src="/fixtrack-logo.png"
+    alt="FIXTRACK Logo"
+    className="login-logo"
+  />
+  <p>Asset Maintenance Management System</p>
+</div>
 
         <h2>Welcome Back</h2>
         <p className="login-description">
@@ -67,6 +72,9 @@ function LoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+        <p className="register-prompt">
+          Don't have an account? <Link to="/register">Create an account</Link>
+        </p>
       </section>
     </main>
   )

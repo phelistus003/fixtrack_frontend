@@ -1,5 +1,6 @@
 
 import { useAuth } from '../context/AuthContext'
+import { Link } from 'react-router-dom'
 import {
   FaClipboardList,
   FaTools,
@@ -14,9 +15,24 @@ const dashboardContent = {
     title: 'Reporter Dashboard',
     description: 'Report broken items and follow the progress of your reports.',
     cards: [
-      { title: 'Submit an Issue', description: 'Report a broken or faulty asset.', icon: FaClipboardList },
-      { title: 'Track Reports', description: 'Check the progress of your submitted reports.', icon: FaTools },
-      { title: 'Notifications', description: 'See updates about your reports.', icon: FaBell },
+      {
+        title: 'Submit an Issue',
+        description: 'Report a broken or faulty asset.',
+        icon: FaClipboardList,
+        path: '/reports',
+      },
+      {
+        title: 'Track Reports',
+        description: 'Check the progress of your submitted reports.',
+        icon: FaTools,
+        path: '/reports',
+      },
+      {
+        title: 'Notifications',
+        description: 'See updates about your reports.',
+        icon: FaBell,
+        path: '/notifications',
+      },
     ],
   },
 
@@ -24,10 +40,30 @@ const dashboardContent = {
     title: 'Supervisor Dashboard',
     description: 'Review reports and coordinate maintenance activities.',
     cards: [
-      { title: 'Review Reports', description: 'Review, approve or reject reported issues.', icon: FaClipboardList },
-      { title: 'Assignments', description: 'Assign technicians to approved issues.', icon: FaUsers },
-      { title: 'Assets', description: 'View institutional assets.', icon: FaBoxes },
-      { title: 'Analytics', description: 'Monitor maintenance performance.', icon: FaChartBar },
+      {
+        title: 'Review Reports',
+        description: 'Review, approve or reject reported issues.',
+        icon: FaClipboardList,
+        path: '/reports',
+      },
+      {
+        title: 'Assignments',
+        description: 'Assign technicians to approved issues.',
+        icon: FaUsers,
+        path: '/assignments',
+      },
+      {
+        title: 'Assets',
+        description: 'View institutional assets.',
+        icon: FaBoxes,
+        path: '/assets',
+      },
+      {
+        title: 'Analytics',
+        description: 'Monitor maintenance performance.',
+        icon: FaChartBar,
+        path: '/analytics',
+      },
     ],
   },
 
@@ -35,9 +71,24 @@ const dashboardContent = {
     title: 'Technician Dashboard',
     description: 'Manage your assigned issues and record maintenance work.',
     cards: [
-      { title: 'My Assignments', description: 'View issues assigned to you.', icon: FaClipboardList },
-      { title: 'Maintenance Activities', description: 'Record work performed on assets.', icon: FaTools },
-      { title: 'Notifications', description: 'See new assignments and updates.', icon: FaBell },
+      {
+        title: 'My Assignments',
+        description: 'View issues assigned to you.',
+        icon: FaClipboardList,
+        path: '/assignments',
+      },
+      {
+        title: 'Maintenance Activities',
+        description: 'Record work performed on assets.',
+        icon: FaTools,
+        path: '/maintenance',
+      },
+      {
+        title: 'Notifications',
+        description: 'See new assignments and updates.',
+        icon: FaBell,
+        path: '/notifications',
+      },
     ],
   },
 
@@ -45,11 +96,36 @@ const dashboardContent = {
     title: 'Administrator Dashboard',
     description: 'Oversee the institution’s asset maintenance system.',
     cards: [
-      { title: 'Reports', description: 'Oversee reported issues.', icon: FaClipboardList },
-      { title: 'Assignments', description: 'Monitor technician assignments.', icon: FaUsers },
-      { title: 'Assets', description: 'View institutional assets.', icon: FaBoxes },
-      { title: 'Maintenance', description: 'Monitor maintenance activities.', icon: FaTools },
-      { title: 'Analytics', description: 'Review system performance.', icon: FaChartBar },
+      {
+        title: 'Reports',
+        description: 'Oversee reported issues.',
+        icon: FaClipboardList,
+        path: '/reports',
+      },
+      {
+        title: 'Assignments',
+        description: 'Monitor technician assignments.',
+        icon: FaUsers,
+        path: '/assignments',
+      },
+      {
+        title: 'Assets',
+        description: 'View institutional assets.',
+        icon: FaBoxes,
+        path: '/assets',
+      },
+      {
+        title: 'Maintenance',
+        description: 'Monitor maintenance activities.',
+        icon: FaTools,
+        path: '/maintenance',
+      },
+      {
+        title: 'Analytics',
+        description: 'Review system performance.',
+        icon: FaChartBar,
+        path: '/analytics',
+      },
     ],
   },
 }
@@ -76,13 +152,17 @@ function DashboardPage() {
           const Icon = card.icon
 
           return (
-            <article className="dashboard-card" key={card.title}>
+            <Link
+              to={card.path}
+              className="dashboard-card"
+              key={card.title}
+            >
               <div className="card-icon">
                 <Icon />
               </div>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
-            </article>
+            </Link>
           )
         })}
       </div>

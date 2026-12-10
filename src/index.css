@@ -38,6 +38,15 @@ input {
   margin-bottom: 35px;
 }
 
+.login-logo {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
 .login-brand h1,
 .dashboard-header h1 {
   color: #174ea6;
@@ -159,6 +168,15 @@ input {
 .sidebar-brand span {
   font-size: 12px;
   color: #b8c8dd;
+}
+.sidebar-logo {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  margin: 0 auto 12px;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .sidebar-nav {
@@ -704,6 +722,114 @@ input {
   background: #fee2e2;
   color: #991b1b;
 }
+.register-prompt {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.register-prompt a {
+  color: #174ea6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* Profile dropdown */
+.profile-dropdown-container {
+  position: relative;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: inherit;
+}
+
+.user-info:hover {
+  background: #f1f5f9;
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  margin-left: 5px;
+  color: #64748b;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 260px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.profile-dropdown-header {
+  padding: 22px 15px;
+  text-align: center;
+  background: #f8fafc;
+}
+
+.large-avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 10px;
+  font-size: 25px;
+}
+
+.profile-dropdown-header h3 {
+  margin: 5px 0;
+  color: #1e293b;
+}
+
+.profile-dropdown-header span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.profile-dropdown-link,
+.profile-dropdown-logout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  background: white;
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.profile-dropdown-link:hover,
+.profile-dropdown-logout:hover {
+  background: #f1f5f9;
+}
+
+.profile-dropdown-logout {
+  color: #dc2626;
+  border-top: 1px solid #e5e7eb;
+}
+
 
 
 

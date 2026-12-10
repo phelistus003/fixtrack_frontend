@@ -1,4 +1,5 @@
 
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
@@ -48,6 +49,7 @@ const navigation = {
 function DashboardLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const [profileOpen, setProfileOpen] = useState(false)
 
   const menu = navigation[user?.role] || []
 
@@ -60,9 +62,13 @@ function DashboardLayout() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <h2>FIXTRACK</h2>
-          <span>Management System</span>
-        </div>
+  <img
+    src="/fixtrack-logo.png"
+    alt="FIXTRACK Logo"
+    className="sidebar-logo"
+  />
+  <span>Report. Track. Resolve.</span>
+</div>
 
         <nav className="sidebar-nav">
           {menu.map((item) => {
@@ -96,15 +102,58 @@ function DashboardLayout() {
             <h3>FIXTRACK Dashboard</h3>
           </div>
 
-          <div className="user-info">
-            <div className="user-avatar">
-              {(user?.first_name || user?.username || 'U')[0].toUpperCase()}
-            </div>
-            <div>
-              <strong>{user?.first_name || user?.username}</strong>
-              <span>{user?.role}</span>
-            </div>
-          </div>
+         
+<div className="profile-dropdown-container">
+  <button
+    type="button"
+    className="user-info"
+    onClick={() => setProfileOpen(!profileOpen)}
+  >
+    <div className="user-avatar">
+      {(user?.first_name || user?.username || 'U')[0].toUpperCase()}
+    </div>
+
+    <div>
+      <strong>{user?.first_name || user?.username}</strong>
+      <span>{user?.role}</span>
+    </div>
+
+    <span className="dropdown-arrow">
+      {profileOpen ? '▲' : '▼'}
+    </span>
+  </button>
+
+  {profileOpen && (
+    <div className="profile-dropdown">
+      <div className="profile-dropdown-header">
+        <div className="user-avatar large-avatar">
+          {(user?.first_name || user?.username || 'U')[0].toUpperCase()}
+        </div>
+
+        <h3>{user?.first_name || user?.username}</h3>
+        <span>{user?.role}</span>
+      </div>
+
+      <NavLink
+        to="/profile"
+        className="profile-dropdown-link"
+        onClick={() => setProfileOpen(false)}
+      >
+        My Profile
+      </NavLink>
+
+      <button
+        className="profile-dropdown-logout"
+        onClick={handleLogout}
+      >
+        <FaSignOutAlt />
+        Sign Out
+      </button>
+    </div>
+  )}
+</div>
+
+          
         </header>
 
         <main className="page-content">
