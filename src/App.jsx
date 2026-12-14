@@ -15,13 +15,15 @@ import AnalyticsPage from './pages/AnalyticsPage'
 import AssetsPage from './pages/AssetsPage'
 import RegisterPage from './pages/RegisterPage'
 import ProfilePage from './pages/ProfilePage'
+import LandingPage from './pages/LandingPage'
 //import UserManagementPage from './pages/UserManagementPage'
 //import AdminRoute from './components/AdminRoute'
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
@@ -40,6 +42,7 @@ function App() {
         <Route path="/maintenance" element={<MaintenancePage/>}/>
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
+    //    
         
               
        
