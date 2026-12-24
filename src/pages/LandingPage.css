@@ -584,6 +584,7 @@
 
 @media (max-width: 700px) {
   .landing-header {
+    height: 75px;
     min-height: 75px;
   }
 
