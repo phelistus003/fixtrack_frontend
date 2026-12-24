@@ -589,7 +589,10 @@
   }
 
   .landing-brand img {
+    width: auto;
     width: 185px;
+    height: auto;
+    max-height: 51px;
   }
 
   .menu-toggle {
