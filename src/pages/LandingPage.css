@@ -31,8 +31,9 @@
 }
 
 .landing-brand img {
-  width: 400px;
-  height: 500px;
+  width: auto;
+  height: 90px;
+  max-width: 400px;
   object-fit: contain;
   display: block;
   flex-shrink: 0;
