@@ -11,6 +11,7 @@ import {
   FaChartBar,
   FaUsers,
   FaSignOutAlt,
+  FaBars,
   //FaUserCog,
 } from 'react-icons/fa'
 
@@ -53,7 +54,7 @@ function DashboardLayout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const [profileOpen, setProfileOpen] = useState(false)
-
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const menu = navigation[user?.role] || []
 
   const handleLogout = () => {
@@ -63,7 +64,11 @@ function DashboardLayout() {
 
   return (
     <div className="app-layout">
-      <aside className="sidebar">
+            {sidebarOpen && (
+        <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />
+      )}
+
+      <aside className={sidebarOpen ? 'sidebar open' : 'sidebar'}>
         <div className="sidebar-brand">
   <img
     src="/fixtrack-logo.png"
@@ -82,6 +87,7 @@ function DashboardLayout() {
                 key={item.path}
                 to={item.path}
                 end={item.path === '/dashboard'}
+                onClick={() => setSidebarOpen(false)}
                 className={({ isActive }) =>
                   isActive ? 'nav-link active' : 'nav-link'
                 }
@@ -102,6 +108,14 @@ function DashboardLayout() {
       <div className="main-area">
         <header className="topbar">
           <div>
+            <button
+              type="button"
+              className="sidebar-toggle"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              aria-label="Toggle navigation"
+            >
+              <FaBars />
+            </button>
             <h3>FIXTRACK Dashboard</h3>
           </div>
 
